@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cevdet Ahmet Turan</title>
+<meta name="description" content="Cevdet Ahmet Turan — AI engineer working on speech-to-speech systems, LLM fine-tuning and on-prem inference. MSc AI Engineering, University of Passau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, factual engineer's portfolio — what was built, how, where to click.
+   IDEA: a speech signal passing through a pipeline (voice in → text → answer → voice out).
+   PICTURE: a huge flat vermilion waveform bleeding off the hero's right and bottom edges, split into STT / LLM / TTS stages.
+   COLOUR and TYPE: white, black, vermilion #ff4a1c; night on #120d0b. Sofia Sans Condensed 800 + Instrument Sans.
+   LAYOUT: name in the waveform's empty top-left corner; project list as ruled rows; contact band at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5c5c5c,#b5aaa4);--line:light-dark(#e4e4e4,#2e2420);--acc:light-dark(#ff4a1c,#ff6a43);--accInk:light-dark(#c2310d,#ff8a68);--card:light-dark(#f6f6f6,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--accInk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:28px}
+h3{font-size:24px;font-weight:800}
+.mute{color:var(--mute)}
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.01em}
+.hero .role{font-size:clamp(18px,2vw,22px);font-weight:500;max-width:34ch;margin:18px 0 22px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;padding:0;list-style:none}
+.hero .facts li{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:15.5px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{color:var(--bg);background:var(--accInk);border-color:var(--accInk)}
+.wave{position:relative;align-self:flex-end;margin:clamp(28px,4vw,48px) calc(-1 * max(5vw,16px)) 0 0;width:min(1240px,100%);height:clamp(200px,30vw,340px);z-index:1}
+.wave svg{width:100%;height:100%;display:block}
+.stage{font:600 15px "Instrument Sans",sans-serif;fill:var(--bg)}
+@media(max-width:600px){.wave{width:calc(100% + 32px);margin:28px -16px 0;height:200px}.stage{font-size:22px}}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,56px);padding:30px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accInk);margin-bottom:8px}
+.proj p{margin:0 0 10px;max-width:66ch}
+.proj ul{margin:0 0 14px;padding-left:18px;max-width:66ch}
+.proj li{margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* stack + experience */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.xp li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.xp time{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:2px}
+.xp b{display:block}
+.skills{display:grid;gap:14px;margin:0}
+.skills dt{font-weight:600;color:var(--accInk);font-size:14.5px}
+.skills dd{margin:2px 0 0}
+/* contact */
+.contact{background:var(--acc);color:#120d0b}
+.contact h2{margin-bottom:14px}
+.contact a{text-decoration-color:#120d0b}
+.contact a:hover{color:#fff}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;font-size:17px}
+.contact p{max-width:60ch;margin:0 0 22px;font-size:17px}
+footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 3.2s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}@keyframes p{50%{transform:scaleY(.86)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Cevdet Ahmet<br>Turan</h1>
+    <p class="role">AI engineer. I build speech-to-speech systems, fine-tune ASR, TTS and LLMs, and run them on-prem or on plain CPUs.</p>
+    <ul class="facts">
+      <li>MSc AI Engineering · Uni Passau</li>
+      <li>Werkstudent · up to 20 h/week</li>
+      <li>Turkish · English C1 · German A2</li>
+    </ul>
+    <div class="cta">
+      <a class="btn solid" href="#work">See projects</a>
+      <a class="btn" href="https://github.com/Caturan">GitHub</a>
+      <a class="btn" href="https://huggingface.co/OrionCAF">Hugging Face</a>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"><svg id="wv" viewBox="0 0 1100 460" preserveAspectRatio="none"></svg></div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Things I've built</h2>
+
+    <article class="proj">
+      <div><span class="tag">Speech AI · client work</span><h3>Speech-to-speech pipelines</h3></div>
+      <div>
+        <p>End-to-end voice agents: speech in, Whisper transcription, an LLM answer, synthesised speech out. Built for clients at ENM Digital and NovaForge, mostly in Turkish.</p>
+        <ul>
+          <li>Led a team of 4 that shipped a production S2S system in 6 months.</li>
+          <li>Whisper Large v3 converted to CTranslate2 INT8: ~60% less inference memory than the float32 model.</li>
+          <li>Turkish TTS tuned to run on CPU-only hardware, no GPU needed.</li>
+          <li>Real-time sessions over LiveKit; deployed with Docker on RunPod and on-prem A100/H100.</li>
+        </ul>
+        <p class="note">The client code is private. A public demo is in progress.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><span class="tag">Mobile app · solo</span><h3>LawBuddy</h3></div>
+      <div>
+        <p>Exam-prep app for law students with personalised analytics and progress tracking. Built and launched on my own; 1,000+ active users with no paid acquisition.</p>
+        <div class="links"><a href="https://caturan.github.io/lawbuddy-website">caturan.github.io/lawbuddy-website</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><span class="tag">Full-stack · local LLM</span><h3>ByTuran Financial AI</h3></div>
+      <div>
+        <p>An AI assistant built on the domain knowledge of a professional risk manager, deployed locally for data privacy. I built the web app end to end, including payments, plus the marketing site.</p>
+        <div class="links"><a href="https://app.byturan.com">app.byturan.com</a><a href="https://byturan.com">byturan.com</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><span class="tag">Web app · live</span><h3>AI Pulse</h3></div>
+      <div>
+        <p>Pulls new papers and posts from arXiv, Hugging Face and major tech blogs into one searchable feed. Its “Spark AI” feature writes LLM prompts for fast paper summaries.</p>
+        <div class="links"><a href="https://aipulse-seven.vercel.app">aipulse-seven.vercel.app</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><span class="tag">Open source · co-founder</span><h3>OrionCAF</h3></div>
+      <div>
+        <p>A 3-person AI engineering company I co-founded. Our open models on Hugging Face have 1,000+ downloads; two-time TEKNOFEST finalist. We also run a Turkish-language AI/ML YouTube channel.</p>
+        <div class="links"><a href="https://huggingface.co/OrionCAF">huggingface.co/OrionCAF</a><a href="https://www.youtube.com/@OrionCAF">youtube.com/@OrionCAF</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><span class="tag">Research · peer-reviewed</span><h3>Quantization in Turkish LLMs</h3></div>
+      <div>
+        <p>Co-authored paper measuring how quantization changes the accuracy, speed and memory use of Turkish LLMs. <i>Veri Bilimi</i> 8(2), 70–80, 2025.</p>
+        <div class="links"><a href="https://izlik.org/JA77KD25EM">Read the paper</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <h2>Experience</h2>
+      <ul class="xp">
+        <li><time>2026</time><div><b>Systems &amp; DevOps Engineer · Orbyte</b><span class="mute">Woorker AI business platform: deployment, CI/CD, monitoring.</span></div></li>
+        <li><time>Dec 2025 – Apr 2026</time><div><b>AI Engineer · NovaForge</b><span class="mute">Local LLM, offline RAG and S2S agent for a US client (remote).</span></div></li>
+        <li><time>Jan – Dec 2025</time><div><b>AI Engineer · ENM Digital</b><span class="mute">Led the S2S team; Whisper, XTTS v2 and Gemma 3 fine-tuning.</span></div></li>
+        <li><time>May 2025 – now</time><div><b>Co-founder · OrionCAF</b><span class="mute">B2B AI agents, RAG and speech systems.</span></div></li>
+        <li><time>Jul – Oct 2024</time><div><b>ML Intern · Iber Teknoloji</b><span class="mute">Data pipeline with MindsDB.</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <dl class="skills">
+        <div><dt>Speech &amp; models</dt><dd>Whisper Large v3, XTTS v2, Kokoro TTS, Gemma 3, Transformers</dd></div>
+        <div><dt>Inference</dt><dd>vLLM, CTranslate2 INT8, ONNX Runtime, OpenVINO, CPU and GPU optimisation</dd></div>
+        <div><dt>Systems</dt><dd>RAG, AI agents, LiveKit, on-prem deployment</dd></div>
+        <div><dt>Code</dt><dd>Python, PyTorch, TensorFlow, NumPy, Pandas, scikit-learn, SQL</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, NVIDIA A100/H100, RunPod, Git, GCP / AWS (basic)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Looking for a Werkstudent role</h2>
+    <p>I'm studying AI Engineering at the University of Passau and can work up to 20 hours a week during the semester, full-time in the breaks. On-site in Passau or remote.</p>
+    <div class="row">
+      <a href="mailto:cevdetahmetturan@icloud.com">cevdetahmetturan@icloud.com</a>
+      <a href="https://linkedin.com/in/cevdet-ahmet-turan">LinkedIn</a>
+      <a href="https://github.com/Caturan">GitHub</a>
+      <a href="https://medium.com/@cevdetahmet.turan">Medium</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Cevdet Ahmet Turan · Passau, Germany</footer>
+
+<script>
+{
+  const s = document.getElementById('wv');
+  const W = 1100, H = 460, n = 110, bw = W / n;
+  // three stages: STT (dense speech), LLM (steady tokens), TTS (speech again)
+  let bars = '';
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    let h;
+    if (t < 0.36) h = 0.35 + 0.6 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21));
+    else if (t < 0.64) h = 0.28 + 0.12 * ((i % 3) / 2);
+    else h = 0.35 + 0.6 * Math.abs(Math.sin(i * 0.47 + 1) * Math.cos(i * 0.17));
+    const bh = Math.max(24, h * (H - 60));
+    const cls = i % 7 === 0 ? ' class="pulse"' : '';
+    bars += `<rect${cls} x="${(i * bw + 1.5).toFixed(1)}" y="${(H - bh).toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--acc)"/>`;
+  }
+  const lab = (x, t) => `<text class="stage" x="${x}" y="${H - 18}">${t}</text>`;
+  s.innerHTML = bars + lab(18, 'speech → text') + lab(W * 0.37 + 8, 'LLM') + lab(W * 0.65 + 8, 'text → speech');
+}
+</script>
+</body>
+</html>
